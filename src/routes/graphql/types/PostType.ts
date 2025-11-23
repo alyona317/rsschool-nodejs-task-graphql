@@ -1,10 +1,11 @@
 import { GraphQLObjectType, GraphQLString } from 'graphql';
 import { UserType } from './UserType.js';
+import { UUIDType } from './uuid.js';
 
 export const PostType = new GraphQLObjectType({
   name: 'Post',
   fields: () => ({
-    id: { type: GraphQLString },
+    id: { type: UUIDType },
     title: { type: GraphQLString },
     content: { type: GraphQLString },
     author: {

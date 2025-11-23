@@ -1,13 +1,19 @@
-import { GraphQLObjectType, GraphQLString, GraphQLFloat } from 'graphql';
+import { GraphQLObjectType, GraphQLString, GraphQLBoolean, GraphQLInt } from 'graphql';
 import { UserType } from './UserType.js';
+import { MemberTypeType } from './MemberTypeType.js';
+import { UUIDType } from './uuid.js';
 
 export const ProfileType = new GraphQLObjectType({
   name: 'Profile',
   fields: () => ({
-    id: { type: GraphQLString },
-    isMale: { type: GraphQLString },
-    yearOfBirth: { type: GraphQLFloat },
-    memberType: { type: GraphQLString },
+    id: { type: UUIDType },
+    isMale: { type: GraphQLBoolean },
+    yearOfBirth: { type: GraphQLInt },
+    memberType: {
+      type: MemberTypeType,
+      resolve: (parent, _, ctx) =>
+        ctx.prisma.memberType.findUnique({ where: { id: parent.memberTypeId } }),
+    },
     user: {
       type: UserType,
       resolve: (parent, _, ctx) =>
